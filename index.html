@@ -48,6 +48,53 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #c5a880;
         }
+
+        /* Animated luxury hero */
+        .hero-section { isolation: isolate; }
+        .hero-copy { animation: heroCopyEnter 1s cubic-bezier(.2,.7,.2,1) both; }
+        .hero-visual { animation: heroVisualEnter 1.15s .12s cubic-bezier(.2,.7,.2,1) both; }
+        .hero-kicker-line { display:inline-block; width:34px; height:1px; background:#c5a880; }
+        .hero-title-accent { text-shadow:0 0 34px rgba(197,168,128,.12); }
+        .hero-orb { position:absolute; border-radius:9999px; pointer-events:none; filter:blur(2px); }
+        .hero-orb-one { width:380px; height:380px; right:-120px; top:12%; background:radial-gradient(circle,rgba(197,168,128,.10),transparent 68%); animation:heroOrbDrift 12s ease-in-out infinite alternate; }
+        .hero-orb-two { width:260px; height:260px; left:-100px; bottom:4%; background:radial-gradient(circle,rgba(197,168,128,.07),transparent 70%); animation:heroOrbDrift 15s ease-in-out infinite alternate-reverse; }
+        .hero-visual-label { display:flex; align-items:center; gap:10px; margin:0 0 16px 12px; color:#b8a17e; font-size:10px; letter-spacing:.24em; text-transform:uppercase; }
+        .hero-label-dot { width:7px; height:7px; border-radius:50%; background:#c5a880; box-shadow:0 0 14px rgba(197,168,128,.8); animation:heroPulse 2s ease-in-out infinite; }
+        .hero-image-shell { position:relative; padding:12px; border:1px solid rgba(197,168,128,.24); background:linear-gradient(145deg,rgba(197,168,128,.10),rgba(255,255,255,.015) 42%,rgba(197,168,128,.04)); box-shadow:0 28px 90px rgba(0,0,0,.48); }
+        .hero-image-shell::before { content:""; position:absolute; inset:-7px 22px 22px -7px; border:1px solid rgba(197,168,128,.17); pointer-events:none; }
+        .hero-image-frame { position:relative; overflow:hidden; background:#111; border:1px solid rgba(255,255,255,.09); }
+        .hero-image-topline { height:38px; padding:0 15px; display:flex; align-items:center; justify-content:space-between; color:#8f887d; font-size:9px; letter-spacing:.17em; background:#111; }
+        .hero-image-stage { position:relative; height:clamp(330px,43vw,490px); overflow:hidden; background:radial-gradient(ellipse at center,#24211d,#0d0d0d 72%); }
+        .hero-slide-image { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:8px; opacity:0; transform:scale(1.045); transition:opacity 900ms ease,transform 5.8s ease; }
+        .hero-slide-image.is-active { opacity:1; transform:scale(1); }
+        .hero-image-shade { position:absolute; inset:35% 0 0; background:linear-gradient(to bottom,transparent,rgba(0,0,0,.88)); pointer-events:none; }
+        .hero-image-caption { position:absolute; left:22px; right:22px; bottom:24px; z-index:2; }
+        .hero-image-index { position:absolute; right:18px; top:14px; z-index:2; color:rgba(255,255,255,.20); font-family:'Cinzel',serif; font-size:clamp(44px,6vw,76px); line-height:1; pointer-events:none; }
+        .hero-image-controls { display:flex; justify-content:space-between; align-items:center; padding:13px 15px; background:#111; }
+        .hero-control-button { width:36px; height:36px; border:1px solid #3a342c; color:#d7bd91; transition:all .25s ease; }
+        .hero-control-button:hover { background:#c5a880; border-color:#c5a880; color:#0d0d0d; transform:translateY(-2px); }
+        .hero-progress-track { height:2px; background:#292521; }
+        .hero-progress-track span { display:block; width:0; height:100%; background:#c5a880; }
+        .hero-side-note { position:absolute; right:-30px; top:50%; transform:translateY(-50%) rotate(90deg); display:flex; gap:9px; color:#776b59; font-size:8px; letter-spacing:.28em; }
+        .hero-corner-mark { position:absolute; left:-28px; bottom:42px; width:54px; height:54px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(197,168,128,.48); background:#111; color:#f1e9dc; font-family:'Cinzel',serif; font-size:22px; box-shadow:0 8px 30px rgba(0,0,0,.35); }
+        .hero-corner-mark span { color:#c5a880; }
+        .hero-scroll-line { width:1px; height:30px; background:linear-gradient(#c5a880,transparent); animation:heroScroll 1.8s ease-in-out infinite; }
+        @keyframes heroCopyEnter { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes heroVisualEnter { from { opacity:0; transform:translateY(22px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+        @keyframes heroOrbDrift { from { transform:translate3d(0,0,0) scale(1); } to { transform:translate3d(-24px,22px,0) scale(1.12); } }
+        @keyframes heroPulse { 0%,100% { opacity:.65; box-shadow:0 0 8px rgba(197,168,128,.35); } 50% { opacity:1; box-shadow:0 0 18px rgba(197,168,128,.9); } }
+        @keyframes heroScroll { 0%,100% { transform:scaleY(.65); opacity:.45; transform-origin:top; } 50% { transform:scaleY(1); opacity:1; } }
+        @media (max-width:767px) {
+            .hero-section > .max-w-7xl { padding-top:3.5rem; padding-bottom:5rem; }
+            .hero-image-stage { height:clamp(300px,95vw,420px); }
+            .hero-side-note { right:-24px; font-size:7px; }
+            .hero-corner-mark { left:-10px; bottom:48px; width:42px; height:42px; font-size:18px; }
+            .hero-image-caption { left:16px; right:16px; bottom:18px; }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            .hero-copy,.hero-visual,.hero-orb,.hero-label-dot,.hero-scroll-line { animation:none !important; }
+            .hero-slide-image { transition:none !important; }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-stone-700 selection:text-amber-200">
@@ -73,37 +120,100 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-neutral-900 via-black to-black">
-        <div class="max-w-7xl mx-auto px-6 py-24 grid md:grid-cols-12 gap-12 items-center">
-            <div class="md:col-span-7 space-y-6">
-                <p class="gold-accent uppercase tracking-widest text-sm font-semibold">Interior Designer</p>
-                <h1 class="font-serif-custom text-5xl lg:text-7xl font-bold text-white leading-tight">
-                    Crafting Spatial <br/>
-                    <span class="italic font-normal gold-accent">Elegance</span> & Purpose.
+    <!-- Hero Section: animated project showcase -->
+    <section id="home" class="hero-section min-h-screen flex items-center justify-center pt-20 relative overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-neutral-900 via-black to-black">
+        <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+        <div class="absolute inset-0 pointer-events-none opacity-[0.08]" aria-hidden="true"
+             style="background-image:linear-gradient(rgba(197,168,128,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(197,168,128,.18) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 78%);"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-6 py-20 lg:py-24 grid md:grid-cols-12 gap-12 xl:gap-16 items-center">
+            <div class="md:col-span-7 space-y-6 hero-copy">
+                <div class="flex items-center gap-3">
+                    <span class="hero-kicker-line"></span>
+                    <p class="gold-accent uppercase tracking-[0.28em] text-xs sm:text-sm font-semibold">Interior Designer · Residential Spaces</p>
+                </div>
+
+                <h1 class="font-serif-custom text-5xl sm:text-6xl lg:text-7xl xl:text-[5.2rem] font-bold text-white leading-[1.08]">
+                    Crafting Spatial<br/>
+                    <span class="italic font-normal gold-accent hero-title-accent">Elegance</span> & Purpose.
                 </h1>
-                <p class="text-neutral-400 text-lg max-w-xl font-light leading-relaxed">
+
+                <p class="text-neutral-400 text-base sm:text-lg max-w-xl font-light leading-relaxed">
                     Motivated Interior Designer specializing in end-to-end residential design, space planning, and 3D visualization. Transforming functional layouts into timeless aesthetic experiences.
                 </p>
-                <div class="pt-4 flex flex-wrap gap-4">
-                    <a href="#projects" class="bg-gold text-black font-semibold px-8 py-4 text-xs uppercase tracking-widest hover:bg-amber-100 transition duration-300">
-                        View Projects
+
+                <div class="pt-3 flex flex-wrap gap-4">
+                    <a href="#projects" class="bg-gold text-black font-semibold px-8 py-4 text-xs uppercase tracking-widest hover:bg-amber-100 transition duration-300 shadow-[0_8px_30px_rgba(197,168,128,.16)]">
+                        View Projects <i class="fa-solid fa-arrow-right ml-2"></i>
                     </a>
                     <a href="#contact" class="border border-neutral-700 text-neutral-300 px-8 py-4 text-xs uppercase tracking-widest hover:border-gold hover:text-white transition duration-300">
                         Discuss A Project
                     </a>
                 </div>
-            </div>
-            <div class="md:col-span-5 relative">
-                <div class="relative mx-auto max-w-sm rounded-lg overflow-hidden border border-neutral-800 shadow-2xl">
-                    <img src="6.jpeg" alt="Modular Kitchen Design" class="w-full h-[500px] object-cover hover:scale-105 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
-                    <div class="absolute bottom-6 left-6 right-6 p-4 bg-black/60 backdrop-blur-md border border-neutral-800">
-                        <p class="text-xs uppercase tracking-widest text-neutral-400">Featured Execution</p>
-                        <p class="font-serif-custom text-sm text-white mt-1">Modular Kitchen Layout & Lighting</p>
-                    </div>
+
+                <div class="pt-7 flex items-center gap-6 text-[10px] uppercase tracking-[0.22em] text-neutral-500">
+                    <span class="flex items-center gap-2"><i class="fa-regular fa-gem gold-accent"></i> Thoughtful Details</span>
+                    <span class="h-1 w-1 rounded-full bg-[#c5a880]"></span>
+                    <span>Designed with Purpose</span>
                 </div>
             </div>
+
+            <div class="md:col-span-5 relative hero-visual">
+                <div class="hero-visual-label">
+                    <span class="hero-label-dot"></span>
+                    <span>Selected Design Stories</span>
+                </div>
+
+                <div class="hero-image-shell">
+                    <div class="hero-image-frame">
+                        <div class="hero-image-topline">
+                            <span>PORTFOLIO / RESIDENTIAL</span>
+                            <span id="heroSlideNumber">01 — 09</span>
+                        </div>
+
+                        <div class="hero-image-stage">
+                            <img id="heroImageA" src="6.jpeg" alt="Modular kitchen interior project"
+                                 class="hero-slide-image is-active">
+                            <img id="heroImageB" src="7.jpeg" alt="" class="hero-slide-image">
+                            <div class="hero-image-shade"></div>
+
+                            <div class="hero-image-caption">
+                                <span id="heroSlideCategory" class="text-[10px] uppercase tracking-[0.24em] text-[#d7bd91]">Kitchen Design</span>
+                                <h2 id="heroSlideTitle" class="font-serif-custom text-xl sm:text-2xl text-white mt-2">Modular Kitchen Layout</h2>
+                                <p class="text-xs text-neutral-400 mt-2">A closer look at the details</p>
+                            </div>
+
+                            <div class="hero-image-index" aria-hidden="true">
+                                <span id="heroBigNumber">01</span>
+                            </div>
+                        </div>
+
+                        <div class="hero-image-controls">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-neutral-500">Explore the work</span>
+                            <div class="flex items-center gap-3">
+                                <button id="heroPrev" type="button" class="hero-control-button" aria-label="Previous featured project">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </button>
+                                <button id="heroNext" type="button" class="hero-control-button" aria-label="Next featured project">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-progress-track"><span id="heroProgress"></span></div>
+                    </div>
+
+                    <div class="hero-side-note" aria-hidden="true">
+                        <span>SPACE</span><span>·</span><span>LIGHT</span><span>·</span><span>FORM</span>
+                    </div>
+                    <div class="hero-corner-mark" aria-hidden="true">S<span>.</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-neutral-600" aria-hidden="true">
+            <span class="text-[9px] uppercase tracking-[0.3em]">Scroll to explore</span>
+            <span class="hero-scroll-line"></span>
         </div>
     </section>
 
@@ -800,6 +910,113 @@
             if (event.key === 'ArrowLeft') displayPhoto(activePhotoIndex - 1);
             if (event.key === 'ArrowRight') displayPhoto(activePhotoIndex + 1);
         });
+    })();
+    </script>
+
+
+    <script>
+    (() => {
+        const firstImage = document.getElementById('heroImageA');
+        const secondImage = document.getElementById('heroImageB');
+        const title = document.getElementById('heroSlideTitle');
+        const category = document.getElementById('heroSlideCategory');
+        const slideNumber = document.getElementById('heroSlideNumber');
+        const bigNumber = document.getElementById('heroBigNumber');
+        const progress = document.getElementById('heroProgress');
+        const previous = document.getElementById('heroPrev');
+        const next = document.getElementById('heroNext');
+        if (!firstImage || !secondImage) return;
+
+        const slides = [
+            { image:'6.jpeg', alt:'Modular kitchen with illuminated cabinets', category:'Kitchen Design', title:'Modular Kitchen Layout' },
+            { image:'7.jpeg', alt:'Living room marble accent wall and television unit', category:'Living Space', title:'Marble Accent Wall & TV Unit' },
+            { image:'9.jpeg', alt:'Sectional sofa and centre table furniture layout', category:'Furniture Layout', title:'Sectional Sofa & Centre Table' },
+            { image:'10.jpeg', alt:'Ambient profile lighting and ceiling design', category:'Lighting & Ceiling', title:'Ambient Profile Lighting' },
+            { image:'12.jpeg', alt:'Dining area with beveled mirror accent wall', category:'Dining Area', title:'Beveled Mirror Accent Wall' },
+            { image:'14.jpeg', alt:'Balcony with wooden ceiling detail', category:'Outdoor Living', title:'Wooden Ceiling Balcony Nook' },
+            { image:'8.jpeg', alt:'Pooja space with decorative wall panel', category:'Custom Feature', title:'Backlit CNC Om Wall Panel' },
+            { image:'11.jpeg', alt:'Geometric wooden partition', category:'Space Partition', title:'Geometric Wooden Divider' },
+            { image:'13.jpeg', alt:'Kitchen sink and rolling shutter details', category:'Kitchen Details', title:'Rolling Shutter & Sink Details' }
+        ];
+
+        let index = 0;
+        let showingFirst = true;
+        let timer = null;
+        let progressFrame = null;
+        const duration = 5200;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function updateText() {
+            const item = slides[index];
+            category.textContent = item.category;
+            title.textContent = item.title;
+            slideNumber.textContent = `${String(index + 1).padStart(2,'0')} — ${String(slides.length).padStart(2,'0')}`;
+            bigNumber.textContent = String(index + 1).padStart(2,'0');
+        }
+
+        function showSlide(nextIndex) {
+            index = (nextIndex + slides.length) % slides.length;
+            const item = slides[index];
+            const incoming = showingFirst ? secondImage : firstImage;
+            const outgoing = showingFirst ? firstImage : secondImage;
+
+            incoming.onload = () => {
+                incoming.alt = item.alt;
+                incoming.classList.add('is-active');
+                outgoing.classList.remove('is-active');
+            };
+            incoming.onerror = () => {
+                incoming.classList.remove('is-active');
+            };
+            incoming.src = item.image;
+            if (incoming.complete && incoming.naturalWidth > 0) {
+                incoming.alt = item.alt;
+                incoming.classList.add('is-active');
+                outgoing.classList.remove('is-active');
+            }
+            showingFirst = !showingFirst;
+            updateText();
+            resetProgress();
+        }
+
+        function resetProgress() {
+            if (progressFrame) cancelAnimationFrame(progressFrame);
+            progress.style.transition = 'none';
+            progress.style.width = '0%';
+            requestAnimationFrame(() => {
+                progress.style.transition = `width ${duration}ms linear`;
+                progress.style.width = '100%';
+            });
+        }
+
+        function startAutoplay() {
+            if (reducedMotion || timer) return;
+            timer = setInterval(() => showSlide(index + 1), duration);
+        }
+
+        function stopAutoplay() {
+            if (timer) clearInterval(timer);
+            timer = null;
+        }
+
+        function manualMove(direction) {
+            showSlide(index + direction);
+            stopAutoplay();
+            startAutoplay();
+        }
+
+        previous.addEventListener('click', () => manualMove(-1));
+        next.addEventListener('click', () => manualMove(1));
+
+        const stage = document.querySelector('.hero-image-shell');
+        stage.addEventListener('mouseenter', stopAutoplay);
+        stage.addEventListener('mouseleave', startAutoplay);
+        stage.addEventListener('focusin', stopAutoplay);
+        stage.addEventListener('focusout', startAutoplay);
+
+        updateText();
+        resetProgress();
+        startAutoplay();
     })();
     </script>
 
